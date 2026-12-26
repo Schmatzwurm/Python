@@ -1,0 +1,6 @@
+[
+  {"id": "basic", "name": "Basic Brainrot", "rarity": "common", "value": 1, "base_price": 10, "color":[200,200,50]},
+  {"id": "sleepy", "name": "Sleepy Brainrot", "rarity": "common", "value": 2, "base_price": 15, "color":[180,180,100]},
+  {"id": "ninja", "name": "Ninja Brainrot", "rarity": "rare", "value": 8, "base_price": 80, "color":[50,200,250]},
+  {"id": "glitch", "name": "Glitched Brainrot", "rarity": "epic", "value": 45, "base_price": 400, "color":[200,50,200]}
+]

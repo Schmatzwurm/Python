@@ -1,0 +1,8 @@
+SCREEN_W = 900
+SCREEN_H = 600
+FPS = 60
+
+SLOT_COUNT = 4
+SLOT_DURATION = 20        # seconds until a slot refreshes
+START_EQUIP_SLOTS = 1
+REBIRTH_COST = 500
