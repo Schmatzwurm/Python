@@ -1,0 +1,60 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <div>
+      <h2>Dateien &amp; Fotos</h2>
+      <div class="hub-meta">Der gemeinsame Ablageort deiner Familie</div>
+    </div>
+    <a class="btn btn-primary" href="{% url 'documents:new' %}">Datei hochladen</a>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="hub-stats">
+    <div class="hub-stat"><strong>{{ documents|length }}</strong><span>Dateien in der Familie</span></div>
+    <div class="hub-stat"><strong>{{ photo_count }}</strong><span>Fotos</span></div>
+  </div>
+
+  <div class="row g-3">
+    {% for document in documents %}
+      <div class="col-sm-6 col-xl-4">
+        <article class="card document-card h-100">
+          {% if document.is_image %}
+            <a href="{% url 'documents:download' document.id %}" aria-label="{{ document.title }} ansehen">
+              <img class="document-image" src="{% url 'documents:download' document.id %}" alt="{{ document.title }}" loading="lazy">
+            </a>
+          {% else %}
+            <div class="document-file-icon" aria-hidden="true">DATEI</div>
+          {% endif %}
+          <div class="card-body">
+            <h3 class="h5 mb-1">{{ document.title }}</h3>
+            <div class="hub-meta">
+              {{ document.uploaded_by.username }} · {{ document.created_at|date:'d.m.Y H:i' }} · {{ document.file.size|filesizeformat }}
+            </div>
+            {% if document.description %}<p class="hub-post-body">{{ document.description|linebreaks }}</p>{% endif %}
+            <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+              <a class="btn btn-sm btn-outline-primary" href="{% url 'documents:download' document.id %}">
+                {% if document.is_image %}Ansehen{% else %}Herunterladen{% endif %}
+              </a>
+              {% if document.uploaded_by_id == user.id or is_admin %}
+                <form action="{% url 'documents:delete' document.id %}" method="post">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Löschen</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="hub-empty">
+          <h3>Noch keine Dateien</h3>
+          <p>Lade das erste Foto oder Dokument für deine Familie hoch.</p>
+          <a class="btn btn-primary" href="{% url 'documents:new' %}">Datei hochladen</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock content %}

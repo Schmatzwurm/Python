@@ -1,5 +1,6 @@
 ll_env/
 data/
+media/
 staticfiles/
 db.sqlite3
 .env

@@ -1,0 +1,36 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <div>
+      <a class="text-decoration-none hub-meta" href="{% url 'quiz:index' %}">← Quiz-Duelle</a>
+      <h2>Fragen &amp; Themen</h2>
+    </div>
+    <a class="btn btn-primary" href="{% url 'quiz:new_question' %}">Neue Frage</a>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  {% for question in questions %}
+    <div class="card mb-2">
+      <div class="card-body">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+          <h3 class="h5 mb-1">{{ question.text }}</h3>
+          <div class="d-flex flex-wrap gap-1">
+            <span class="badge text-bg-primary">{{ question.get_category_display }}</span>
+            <span class="badge text-bg-secondary">{{ question.get_difficulty_display }}</span>
+          </div>
+        </div>
+        <div class="hub-meta mt-2">
+          {% if question.active %}Aktiv für Duelle{% else %}Inaktiv{% endif %}
+          {% if question.created_by %} · von {{ question.created_by.username }}{% endif %}
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="hub-empty">
+      <h3>Noch keine Fragen</h3>
+      <a class="btn btn-primary" href="{% url 'quiz:new_question' %}">Erste Frage anlegen</a>
+    </div>
+  {% endfor %}
+{% endblock content %}

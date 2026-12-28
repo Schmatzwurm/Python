@@ -1,0 +1,204 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}{% endblock page_header %}
+
+{% block content %}
+  <div class="hub-dashboard">
+  <section class="hub-hero hub-dashboard-hero p-4 p-md-5 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <span class="badge text-bg-light mb-2">Willkommen, {{ user.username }}!</span>
+        <h1 class="h3 fw-bold mb-1">{{ family.name }}</h1>
+        <p class="mb-0 text-white-50">Dein gemeinsamer Ort für Beiträge, Wissen und Familie.</p>
+      </div>
+      <div class="hub-quick-actions d-flex flex-wrap gap-2">
+        <a class="btn btn-light" href="{% url 'social:new_post' %}">Beitrag erstellen</a>
+        <a class="btn btn-outline-light" href="{% url 'learning_logs:topics' %}">Zum Wissen</a>
+        <a class="btn btn-outline-light" href="{% url 'chat:index' %}">Chat</a>
+        <a class="btn btn-outline-light" href="{% url 'chat:direct_index' %}">Nachrichten</a>
+        <a class="btn btn-outline-light" href="{% url 'quiz:index' %}">Quiz</a>
+        <a class="btn btn-outline-light" href="{% url 'documents:index' %}">Dateien</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="hub-stats">
+    <div class="hub-stat"><strong>{{ members|length }}</strong><span>Familienmitglieder</span></div>
+    <div class="hub-stat"><strong>{{ recent_posts|length }}</strong><span>Neueste Beiträge</span></div>
+    <div class="hub-stat"><strong>{{ document_count }}</strong><span>Dateien &amp; Fotos</span></div>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-6">
+      <div class="hub-section-heading">
+        <h4>Anstehende Termine</h4>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'planning:calendar' %}">Kalender</a>
+      </div>
+      {% for event in upcoming_events %}
+        <div class="card mb-2">
+          <div class="card-body">
+            <strong>{{ event.title }}</strong>
+            <div class="hub-meta">{{ event.start_at|date:'d.m.Y H:i' }}</div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="hub-empty">
+          <p class="mb-2">Keine anstehenden Termine.</p>
+          <a class="btn btn-sm btn-primary" href="{% url 'planning:new_event' %}">Termin planen</a>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="col-lg-6">
+      <div class="hub-section-heading">
+        <h4>Offene Aufgaben</h4>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'planning:tasks' %}">Alle Aufgaben</a>
+      </div>
+      {% for task in open_tasks %}
+        <div class="card mb-2">
+          <div class="card-body">
+            <strong>{{ task.title }}</strong>
+            {% if task.due_date %}<div class="hub-meta">Fällig am {{ task.due_date|date:'d.m.Y' }}</div>{% endif %}
+          </div>
+        </div>
+      {% empty %}
+        <div class="hub-empty">
+          <p class="mb-2">Keine offenen Aufgaben.</p>
+          <a class="btn btn-sm btn-primary" href="{% url 'planning:new_task' %}">Aufgabe anlegen</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hub-section">
+    <div class="hub-section-heading">
+      <h4>Zuletzt im Chat</h4>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'chat:index' %}">Chat öffnen</a>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        {% for message in recent_chat_messages %}
+          <div class="d-flex align-items-start gap-2 mb-2">
+            <span class="hub-avatar">{{ message.author.username|first|upper }}</span>
+            <div>
+              <strong>{{ message.author.username }}</strong>
+              <span class="hub-meta">in {{ message.room.name }}</span>
+              <div>{{ message.body|truncatechars:100 }}</div>
+            </div>
+          </div>
+        {% empty %}
+          <p class="hub-meta mb-0">Noch keine Chat-Nachrichten. Starte das Gespräch!</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="hub-section">
+    <div class="hub-section-heading">
+      <h4>Private Nachrichten</h4>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'chat:direct_index' %}">Alle Nachrichten</a>
+    </div>
+    <div class="list-group hub-list">
+      {% for conversation in recent_direct_conversations %}
+        <a class="list-group-item list-group-item-action d-flex align-items-center gap-3" href="{% url 'chat:conversation' conversation.id %}">
+          <span class="hub-avatar">{{ conversation.other_user.username|first|upper }}</span>
+          <span>
+            <strong>{{ conversation.other_user.username }}</strong>
+            <div class="hub-meta">Privater Verlauf · {{ conversation.updated_at|date:'d.m.Y H:i' }}</div>
+          </span>
+        </a>
+      {% empty %}
+        <div class="list-group-item">
+          <p class="hub-meta mb-2">Noch keine privaten Unterhaltungen.</p>
+          <a class="btn btn-sm btn-primary" href="{% url 'chat:new_conversation' %}">Neue Nachricht</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hub-section">
+    <div class="hub-section-heading">
+      <h4>Quiz-Duelle</h4>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'quiz:index' %}">Alle Spiele</a>
+    </div>
+    <div class="list-group hub-list">
+      {% for match in recent_quiz_matches %}
+        <a class="list-group-item list-group-item-action d-flex align-items-center gap-3" href="{% url 'quiz:match' match.id %}">
+          <span class="hub-avatar">{{ match.other_player.username|first|upper }}</span>
+          <span>
+            <strong>{{ match.other_player.username }}</strong>
+            <div class="hub-meta">{{ match.get_status_display }} · {{ match.user_score }} : {{ match.opponent_score }}</div>
+          </span>
+        </a>
+      {% empty %}
+        <div class="list-group-item">
+          <p class="hub-meta mb-2">Noch kein Quiz-Duell.</p>
+          <a class="btn btn-sm btn-primary" href="{% url 'quiz:new_match' %}">Duell starten</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hub-section">
+    <div class="hub-section-heading">
+      <h4>Zuletzt hochgeladen</h4>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'documents:index' %}">Alle Dateien</a>
+    </div>
+    <div class="list-group hub-list">
+      {% for document in recent_documents %}
+        <a class="list-group-item list-group-item-action d-flex align-items-center gap-3" href="{% url 'documents:download' document.id %}">
+          <span class="document-mini-icon" aria-hidden="true">{% if document.is_image %}FOTO{% else %}DATEI{% endif %}</span>
+          <span>
+            <strong>{{ document.title }}</strong>
+            <div class="hub-meta">{{ document.uploaded_by.username }} · {{ document.created_at|date:'d.m.Y' }}</div>
+          </span>
+        </a>
+      {% empty %}
+        <div class="list-group-item">
+          <p class="hub-meta mb-2">Noch keine Dateien oder Fotos.</p>
+          <a class="btn btn-sm btn-primary" href="{% url 'documents:new' %}">Erste Datei hochladen</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="hub-section-heading"><h4>Familienmitglieder</h4></div>
+      <div class="list-group hub-list mb-4">
+        {% for membership in members %}
+          <div class="list-group-item d-flex align-items-center gap-3">
+            <span class="hub-avatar">{{ membership.user.username|first|upper }}</span>
+            <div>
+              <strong>{{ membership.user.username }}</strong>
+              <div class="hub-meta">{{ membership.get_role_display }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="hub-section-heading">
+        <h4>Neue Beiträge</h4>
+        <a class="btn btn-sm btn-outline-primary" href="{% url 'social:feed' %}">Alle ansehen</a>
+      </div>
+      {% for post in recent_posts %}
+        <article class="card mb-3">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="hub-avatar">{{ post.author.username|first|upper }}</span>
+              <strong>{{ post.author.username }}</strong>
+            </div>
+            <a class="text-decoration-none" href="{% url 'social:post_detail' post.id %}">{{ post.body|truncatechars:100 }}</a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="hub-empty">
+          <h4>Noch keine Beiträge</h4>
+          <p>Starte das Gespräch mit deinem ersten Familienbeitrag.</p>
+          <a class="btn btn-primary" href="{% url 'social:new_post' %}">Beitrag erstellen</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  </div>
+{% endblock content %}

@@ -1,0 +1,32 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <h2>Kalender</h2>
+    <a class="btn btn-primary" href="{% url 'planning:new_event' %}">Termin anlegen</a>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="hub-section">
+    <div class="hub-section-heading"><h3>Anstehende Termine</h3></div>
+    {% for event in upcoming_events %}
+      {% include 'planning/_event_card.html' with event=event %}
+    {% empty %}
+      <div class="hub-empty">
+        <h4>Keine anstehenden Termine</h4>
+        <p>Plane den nächsten gemeinsamen Termin für deine Familie.</p>
+        <a class="btn btn-primary" href="{% url 'planning:new_event' %}">Termin anlegen</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="hub-section">
+    <div class="hub-section-heading"><h3>Vergangene Termine</h3></div>
+    {% for event in past_events %}
+      {% include 'planning/_event_card.html' with event=event %}
+    {% empty %}
+      <p class="hub-meta">Noch keine vergangenen Termine.</p>
+    {% endfor %}
+  </div>
+{% endblock content %}

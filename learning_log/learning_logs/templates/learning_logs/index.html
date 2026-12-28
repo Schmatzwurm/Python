@@ -1,16 +1,140 @@
 {% extends 'learning_logs/base.html' %}
 
-{% block page_header %}
-  <div class="p-3 mb-4 bg-light border rounded-3">
-    <div class="container-fluid py-4">
-      <h1 class="display-3">Track your learning.</h1>
-      
-      <p class="lead">Make your own Learning Log, and keep a list of the
-      topics you're learning about. Whenever you learn something new
-      about a topic, make an entry summarizing what you've learned.</p>
+{% block page_header %}{% endblock page_header %}
 
-      <a class="btn btn-primary btn-lg mt-1"
-          href="{% url 'accounts:register' %}">Register &raquo;</a>
-    </div>
+{% block content %}
+  <div class="landing-page">
+    <section class="landing-hero">
+      <div class="landing-hero-copy">
+        <div class="landing-eyebrow"><span class="status-dot"></span> Euer privater Familienraum</div>
+        <h1>Familie verbindet.<br><span>Alles an einem Ort.</span></h1>
+        <p class="landing-lead">Vom gemeinsamen Kalender bis zum Quiz nach dem Abendessen: Der FamilienHub bringt eure wichtigen Momente, Informationen und Gespräche zusammen.</p>
+        <div class="landing-actions">
+          <a class="btn btn-light btn-lg" href="{% url 'accounts:register' %}">Familie beitreten <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline-light btn-lg" href="{% url 'accounts:login' %}">Anmelden</a>
+        </div>
+        <div class="landing-assurance">
+          <span class="assurance-check" aria-hidden="true">✓</span>
+          <span>Nur für Mitglieder eurer Familie. Keine öffentlichen Profile.</span>
+        </div>
+      </div>
+
+      <div class="landing-preview" aria-hidden="true">
+        <div class="preview-glow"></div>
+        <div class="preview-window">
+          <div class="preview-window-bar">
+            <span class="preview-brand"><span class="preview-brand-mark">FH</span>FamilienHub</span>
+            <span class="preview-window-dots">● &nbsp; ● &nbsp; ●</span>
+          </div>
+          <div class="preview-window-body">
+            <div class="preview-greeting">
+              <span>Willkommen zu Hause</span>
+              <strong>family</strong>
+              <small>Euer gemeinsamer Ort für alles Wichtige.</small>
+            </div>
+            <div class="preview-module-grid">
+              <div class="preview-module"><span class="preview-module-icon">✓</span><div><strong>Planung</strong><small>Termine &amp; Aufgaben</small></div></div>
+              <div class="preview-module"><span class="preview-module-icon preview-module-icon-blue">W</span><div><strong>Wissen</strong><small>Lernthemen sammeln</small></div></div>
+              <div class="preview-module"><span class="preview-module-icon preview-module-icon-amber">Q</span><div><strong>Quiz</strong><small>Gemeinsam spielen</small></div></div>
+              <div class="preview-module"><span class="preview-module-icon preview-module-icon-pink">F</span><div><strong>Feed</strong><small>Momente teilen</small></div></div>
+            </div>
+            <div class="preview-message">
+              <span class="preview-avatar">M</span>
+              <div><strong>Mama</strong><small>Wer kommt heute mit?</small></div>
+              <span class="preview-message-time">jetzt</span>
+            </div>
+          </div>
+        </div>
+        <div class="preview-float"><span class="status-dot"></span> Familienchat</div>
+      </div>
+    </section>
+
+    <section class="landing-section">
+      <div class="landing-section-heading">
+        <span class="landing-kicker">Ein Hub für euch</span>
+        <h2>Von kleinen Momenten bis zu großen Plänen.</h2>
+        <p>Alles, was eure Familie im Alltag braucht – übersichtlich, persönlich und sicher.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 col-xl-4">
+          <article class="feature-card h-100">
+            <div class="feature-icon feature-icon-indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 9h8M8 12h5"/></svg>
+            </div>
+            <h3>Familien-Feed</h3>
+            <p>Beiträge, Kommentare und kleine Momente – privat für eure Familie.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+          <article class="feature-card h-100">
+            <div class="feature-icon feature-icon-blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7h8"/></svg>
+            </div>
+            <h3>Wissen gesammelt</h3>
+            <p>Lernthemen strukturieren und familienweite Inhalte einfach teilen.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+          <article class="feature-card h-100">
+            <div class="feature-icon feature-icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h7"/></svg>
+            </div>
+            <h3>Gemeinsam planen</h3>
+            <p>Kalender und Aufgaben halten euch alle auf dem gleichen Stand.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+          <article class="feature-card h-100">
+            <div class="feature-icon feature-icon-violet" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Chat &amp; Nachrichten</h3>
+            <p>Gemeinsame Chaträume und private Gespräche für jeden Moment.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+          <article class="feature-card h-100">
+            <div class="feature-icon feature-icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M8 13h8"/></svg>
+            </div>
+            <h3>Dateien &amp; Fotos</h3>
+            <p>Wichtige Dokumente und schöne Erinnerungen sicher ablegen.</p>
+          </article>
+        </div>
+        <div class="col-md-6 col-xl-4">
+          <article class="feature-card h-100">
+            <div class="feature-icon feature-icon-pink" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/></svg>
+            </div>
+            <h3>Quiz-Duelle</h3>
+            <p>Wissen spielerisch entdecken und euch mit Familienmitgliedern messen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-how">
+      <div class="landing-how-copy">
+        <span class="landing-kicker">So einfach geht’s</span>
+        <h2>Euer Familienraum in drei Schritten.</h2>
+        <p>Keine komplizierte Einrichtung. Ein Code reicht, um gemeinsam loszulegen.</p>
+      </div>
+      <div class="landing-steps">
+        <div class="landing-step"><span class="step-number">01</span><div><h3>Familien-Code erhalten</h3><p>Ein Administrator deiner Familie teilt euch den persönlichen Zugang.</p></div></div>
+        <div class="landing-step"><span class="step-number">02</span><div><h3>Konto erstellen</h3><p>Registriere dich mit diesem Code und werde direkt Mitglied.</p></div></div>
+        <div class="landing-step"><span class="step-number">03</span><div><h3>Familienraum betreten</h3><p>Teilt Beiträge, plant Termine und bleibt in Kontakt.</p></div></div>
+      </div>
+    </section>
+
+    <section class="landing-bottom-cta">
+      <div>
+        <span class="landing-kicker">Bereit für eure Familienzeit?</span>
+        <h2>Euer Familienraum wartet.</h2>
+      </div>
+      <div class="landing-actions">
+        <a class="btn btn-primary btn-lg" href="{% url 'accounts:register' %}">Jetzt beitreten</a>
+        <a class="btn btn-outline-primary btn-lg" href="{% url 'accounts:login' %}">Zum Login</a>
+      </div>
+    </section>
   </div>
-{% endblock page_header %}
+{% endblock content %}

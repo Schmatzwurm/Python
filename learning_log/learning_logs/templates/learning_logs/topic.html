@@ -5,30 +5,37 @@
 {% endblock page_header %}
 
 {% block content %}
-
-  <p>
-    {% if topic.public %}<span class="badge text-bg-success">Public</span>{% else %}<span class="badge text-bg-secondary">Private</span>{% endif %}
-    {% if is_owner %}
-      <a href="{% url 'learning_logs:edit_topic' topic.id %}">Edit topic</a>
-      <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
-    {% endif %}
-  </p>
-
-  {% for entry in entries %}
-    <div class="card mb-3">
-      <!-- Card header with timestamp and edit link -->
-      <h4 class="card-header">
-        {{ entry.date_added|date:'M d, Y H:i' }}
-        {% if is_owner %}
-          <small><a href="{% url 'learning_logs:edit_entry' entry.id %}">
-            edit entry</a></small>
-        {% endif %}
-      </h4>
-      <!-- Card body with entry text -->
-      <div class="card-body">{{ entry.text|linebreaks }}</div>
+  <div class="card mb-4">
+    <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        {% if topic.public %}<span class="badge text-bg-success">Public</span>{% else %}<span class="badge text-bg-secondary">Private</span>{% endif %}
+        <span class="hub-meta ms-2">Lernthema</span>
+      </div>
+      {% if is_owner %}
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-sm btn-outline-primary" href="{% url 'learning_logs:edit_topic' topic.id %}">Thema bearbeiten</a>
+          <a class="btn btn-sm btn-primary" href="{% url 'learning_logs:new_entry' topic.id %}">Eintrag hinzufügen</a>
+        </div>
+      {% endif %}
     </div>
-  {% empty %}
-    <p>There are no entries for this topic yet.</p>
-  {% endfor %}
+  </div>
 
+  <div class="hub-section-heading"><h3>Einträge</h3></div>
+  {% for entry in entries %}
+    <article class="card mb-3">
+      <div class="card-header d-flex justify-content-between align-items-center gap-3">
+        <span>{{ entry.date_added|date:'d.m.Y H:i' }}</span>
+        {% if is_owner %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'learning_logs:edit_entry' entry.id %}">Bearbeiten</a>
+        {% endif %}
+      </div>
+      <div class="card-body hub-post-body">{{ entry.text|linebreaks }}</div>
+    </article>
+  {% empty %}
+    <div class="hub-empty">
+      <h4>Noch keine Einträge</h4>
+      <p>Halte dein erstes Wissen zu diesem Thema fest.</p>
+      {% if is_owner %}<a class="btn btn-primary" href="{% url 'learning_logs:new_entry' topic.id %}">Ersten Eintrag hinzufügen</a>{% endif %}
+    </div>
+  {% endfor %}
 {% endblock content %}

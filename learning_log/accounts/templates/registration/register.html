@@ -1,16 +1,37 @@
 {% extends "learning_logs/base.html" %}
 {% load django_bootstrap5 %}
 
-{% block page_header %}
-  <h2>Register a new account.</h2>
-{% endblock page_header %}
+{% block page_header %}{% endblock page_header %}
 
 {% block content %}
-
-  <form action="{% url 'accounts:register' %}" method='post'>
-    {% csrf_token %}
-    {% bootstrap_form form %}
-    {% bootstrap_button button_type="submit" content="Register" %}
-  </form>
-
+  <div class="auth-layout">
+    <section class="auth-intro">
+      <span class="landing-kicker">Willkommen in der Familie</span>
+      <h1>Gemeinsam mehr möglich.</h1>
+      <p>Mit dem Familien-Code wirst du Teil eures privaten Raums für Beiträge, Planung, Wissen und mehr.</p>
+      <div class="auth-intro-points">
+        <div class="auth-point"><span aria-hidden="true">✓</span> Nur für eure Familie sichtbar</div>
+        <div class="auth-point"><span aria-hidden="true">✓</span> Alle Familienmodule an einem Ort</div>
+        <div class="auth-point"><span aria-hidden="true">✓</span> Privat bleiben, verbunden bleiben</div>
+      </div>
+    </section>
+    <div class="auth-card card">
+      <div class="card-body">
+        <div class="auth-card-heading">
+          <span class="auth-card-icon" aria-hidden="true">FH</span>
+          <h2>Familie beitreten</h2>
+          <p>Erstelle dein Konto mit dem Code deiner Familie.</p>
+        </div>
+        <form action="{% url 'accounts:register' %}" method="post">
+          {% csrf_token %}
+          {% bootstrap_field form.invite_code %}
+          {% bootstrap_field form.username label="Benutzername" %}
+          {% bootstrap_field form.password1 label="Passwort" %}
+          {% bootstrap_field form.password2 label="Passwort bestätigen" %}
+          <button type="submit" class="btn btn-primary w-100">Konto erstellen <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="auth-switch">Bereits registriert? <a href="{% url 'accounts:login' %}">Zum Login</a></div>
+      </div>
+    </div>
+  </div>
 {% endblock content %}

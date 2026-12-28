@@ -1,0 +1,22 @@
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+  <h2>Datei oder Foto hochladen</h2>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="hub-form-card card">
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        <p class="hub-meta">Bilder und Dokumente, maximal 20 MB. Die Datei ist nur für deine Familie zugänglich.</p>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          {% bootstrap_button button_type='submit' content='Hochladen' %}
+          <a class="btn btn-outline-secondary" href="{% url 'documents:index' %}">Abbrechen</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock content %}

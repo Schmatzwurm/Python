@@ -6,11 +6,13 @@
 {% endblock page_header %}
 
 {% block content %}
-
-  <form action="{% url 'learning_logs:edit_topic' topic.id %}" method='post'>
-    {% csrf_token %}
-    {% include 'learning_logs/_topic_form_fields.html' %}
-    {% bootstrap_button button_type="submit" content="Save changes" %}
-  </form>
-
+  <div class="hub-form-card card">
+    <div class="card-body">
+      <form action="{% url 'learning_logs:edit_topic' topic.id %}" method="post">
+        {% csrf_token %}
+        {% include 'learning_logs/_topic_form_fields.html' %}
+        {% bootstrap_button button_type="submit" content="Änderungen speichern" %}
+      </form>
+    </div>
+  </div>
 {% endblock content %}

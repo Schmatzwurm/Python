@@ -1,0 +1,32 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <h2>Aufgaben</h2>
+    <a class="btn btn-primary" href="{% url 'planning:new_task' %}">Neue Aufgabe</a>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="hub-section">
+    <div class="hub-section-heading"><h3>Offene Aufgaben</h3></div>
+    {% for task in open_tasks %}
+      {% include 'planning/_task_card.html' with task=task %}
+    {% empty %}
+      <div class="hub-empty">
+        <h4>Alles erledigt</h4>
+        <p>Derzeit gibt es keine offenen Aufgaben in eurer Familie.</p>
+        <a class="btn btn-primary" href="{% url 'planning:new_task' %}">Aufgabe anlegen</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="hub-section">
+    <div class="hub-section-heading"><h3>Erledigt</h3></div>
+    {% for task in done_tasks %}
+      {% include 'planning/_task_card.html' with task=task %}
+    {% empty %}
+      <p class="hub-meta">Noch keine erledigten Aufgaben.</p>
+    {% endfor %}
+  </div>
+{% endblock content %}

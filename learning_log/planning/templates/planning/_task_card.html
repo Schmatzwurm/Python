@@ -1,0 +1,30 @@
+<article class="card mb-3{% if task.is_done %} hub-task-done{% endif %}">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+      <div>
+        <h4 class="h5 mb-1">{{ task.title }}</h4>
+        <div class="hub-meta">
+          {% if task.due_date %}Fällig am {{ task.due_date|date:'d.m.Y' }}{% else %}Kein Fälligkeitsdatum{% endif %}
+          {% if task.assignee %} · {{ task.assignee.username }}{% endif %}
+        </div>
+      </div>
+      <span class="badge {% if task.is_done %}text-bg-success{% else %}text-bg-secondary{% endif %}">
+        {% if task.is_done %}Erledigt{% else %}Offen{% endif %}
+      </span>
+    </div>
+    {% if task.description %}<div class="hub-post-body">{{ task.description|linebreaks }}</div>{% endif %}
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+      <form action="{% url 'planning:toggle_task' task.id %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-sm {% if task.is_done %}btn-outline-secondary{% else %}btn-primary{% endif %}" type="submit">
+          {% if task.is_done %}Wieder öffnen{% else %}Als erledigt markieren{% endif %}
+        </button>
+      </form>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'planning:edit_task' task.id %}">Bearbeiten</a>
+      <form action="{% url 'planning:delete_task' task.id %}" method="post">
+        {% csrf_token %}
+        <button class="btn btn-sm btn-outline-danger" type="submit">Löschen</button>
+      </form>
+    </div>
+  </div>
+</article>

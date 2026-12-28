@@ -1,0 +1,49 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <div>
+      <h2>Quiz-Duelle</h2>
+      <div class="hub-meta">Private Duelle gegen andere Familienmitglieder</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary" href="{% url 'quiz:questions' %}">Fragen &amp; Themen</a>
+      <a class="btn btn-primary" href="{% url 'quiz:new_match' %}">Neues Duell</a>
+    </div>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="hub-stats">
+    <div class="hub-stat"><strong>{{ matches|length }}</strong><span>Deine Duelle</span></div>
+    <div class="hub-stat"><strong>{{ question_count }}</strong><span>Aktive Fragen</span></div>
+  </div>
+
+  <div class="row g-3">
+    {% for match in matches %}
+      <div class="col-md-6 col-xl-4">
+        <a class="card chat-room-card h-100 text-decoration-none" href="{% url 'quiz:match' match.id %}">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="hub-avatar">{{ match.other_player.username|first|upper }}</span>
+              <div>
+                <h3 class="h5 mb-1">{{ match.other_player.username }}</h3>
+                <div class="hub-meta">{{ match.get_status_display }} · {{ match.user_score }} : {{ match.opponent_score }}</div>
+              </div>
+            </div>
+            <p class="hub-post-body mb-1">Quiz-Duell mit {{ match.other_player.username }}</p>
+            <div class="hub-meta">Zuletzt aktualisiert am {{ match.updated_at|date:'d.m.Y H:i' }}</div>
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="hub-empty">
+          <h3>Noch keine Quiz-Duelle</h3>
+          <p>Herausfordere ein Familienmitglied zu einem Duell.</p>
+          <a class="btn btn-primary" href="{% url 'quiz:new_match' %}">Neues Duell</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock content %}

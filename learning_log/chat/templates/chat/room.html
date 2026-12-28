@@ -1,0 +1,53 @@
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 static %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <div>
+      <a class="text-decoration-none hub-meta" href="{% url 'chat:index' %}">← Alle Chaträume</a>
+      <h2>{{ room.name }}</h2>
+    </div>
+    <span class="badge text-bg-primary">Familien-Chat</span>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="chat-room-nav mb-3">
+    {% for item in rooms %}
+      <a class="btn btn-sm {% if item.id == room.id %}btn-primary{% else %}btn-outline-secondary{% endif %}" href="{% url 'chat:room' item.id %}">{{ item.name }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="card chat-shell" data-live-chat data-messages-url="{% url 'chat:room_messages' room.id %}" data-current-user-id="{{ user.id }}">
+    <div class="card-body chat-messages" data-message-list>
+      {% for message in chat_messages %}
+        <div class="chat-message{% if message.author_id == user.id %} chat-message-own{% endif %}" data-message-id="{{ message.id }}">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="hub-avatar">{{ message.author.username|first|upper }}</span>
+            <div>
+              <strong>{{ message.author.username }}</strong>
+              <div class="hub-meta">{{ message.created_at|date:'d.m.Y H:i' }}</div>
+            </div>
+          </div>
+          <div class="chat-message-body">{{ message.body|linebreaks }}</div>
+        </div>
+      {% empty %}
+        <div class="hub-empty">
+          <h3>Noch keine Nachrichten</h3>
+          <p>Schreib die erste Nachricht in {{ room.name }}.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hub-form-card card mt-3">
+    <div class="card-body">
+      <form method="post" action="{% url 'chat:room' room.id %}">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        {% bootstrap_button button_type='submit' content='Nachricht senden' %}
+      </form>
+    </div>
+  </div>
+  <script src="{% static 'chat/live_chat.js' %}"></script>
+{% endblock content %}

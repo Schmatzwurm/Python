@@ -1,0 +1,47 @@
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 static %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <div>
+      <a class="text-decoration-none hub-meta" href="{% url 'chat:direct_index' %}">← Alle Direktnachrichten</a>
+      <h2>{{ other_user.username }}</h2>
+    </div>
+    <span class="badge text-bg-primary">Privat</span>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="card chat-shell" data-live-chat data-messages-url="{% url 'chat:direct_messages' conversation.id %}" data-current-user-id="{{ user.id }}">
+    <div class="card-body chat-messages" data-message-list>
+      {% for message in direct_messages %}
+        <div class="chat-message{% if message.sender_id == user.id %} chat-message-own{% endif %}" data-message-id="{{ message.id }}">
+          <div class="d-flex align-items-center gap-2 mb-1">
+            <span class="hub-avatar">{{ message.sender.username|first|upper }}</span>
+            <div>
+              <strong>{{ message.sender.username }}</strong>
+              <div class="hub-meta">{{ message.created_at|date:'d.m.Y H:i' }}</div>
+            </div>
+          </div>
+          <div class="chat-message-body">{{ message.body|linebreaks }}</div>
+        </div>
+      {% empty %}
+        <div class="hub-empty">
+          <h3>Noch keine private Nachricht</h3>
+          <p>Schreib {{ other_user.username }} eine erste Nachricht.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hub-form-card card mt-3">
+    <div class="card-body">
+      <form method="post" action="{% url 'chat:conversation' conversation.id %}">
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        {% bootstrap_button button_type='submit' content='Privat senden' %}
+      </form>
+    </div>
+  </div>
+  <script src="{% static 'chat/live_chat.js' %}"></script>
+{% endblock content %}

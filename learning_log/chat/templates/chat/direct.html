@@ -1,0 +1,50 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <div>
+      <h2>Direktnachrichten</h2>
+      <div class="hub-meta">Private Unterhaltungen innerhalb deiner Familie</div>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary" href="{% url 'chat:index' %}">Familien-Chat</a>
+      <a class="btn btn-primary" href="{% url 'chat:new_conversation' %}">Neue Nachricht</a>
+    </div>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="row g-3">
+    {% for conversation in conversations %}
+      <div class="col-md-6 col-xl-4">
+        <a class="card chat-room-card h-100 text-decoration-none" href="{% url 'chat:conversation' conversation.id %}">
+          <div class="card-body">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <span class="hub-avatar">{{ conversation.other_user.username|first|upper }}</span>
+              <div>
+                <h3 class="h5 mb-1">{{ conversation.other_user.username }}</h3>
+                <div class="hub-meta">{{ conversation.message_count }} Nachrichten · Privat</div>
+              </div>
+            </div>
+            {% with last_message=conversation.latest_message %}
+              {% if last_message %}
+                <p class="hub-post-body mb-1">{{ last_message.body|truncatechars:80 }}</p>
+                <div class="hub-meta">Zuletzt von {{ last_message.sender.username }}</div>
+              {% else %}
+                <p class="hub-meta mb-0">Noch keine Nachrichten. Schreib die erste!</p>
+              {% endif %}
+            {% endwith %}
+          </div>
+        </a>
+      </div>
+    {% empty %}
+      <div class="col-12">
+        <div class="hub-empty">
+          <h3>Noch keine Direktnachrichten</h3>
+          <p>Starte eine private Unterhaltung mit einem Familienmitglied.</p>
+          <a class="btn btn-primary" href="{% url 'chat:new_conversation' %}">Neue Nachricht</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock content %}

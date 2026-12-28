@@ -1,78 +1,113 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning Log</title>
+  <title>FamilienHub</title>
 
-  {% load django_bootstrap5 %}
+  {% load static django_bootstrap5 %}
   {% bootstrap_css %}
+  <link rel="stylesheet" href="{% static 'learning_logs/hub.css' %}">
   {% bootstrap_javascript %}
-  <style>
-    .visibility-public { display: none; }
-    #id_public:checked + .visibility-toggle .visibility-private { display: none; }
-    #id_public:checked + .visibility-toggle .visibility-public { display: inline; }
-  </style>
 
 </head>
-<body>
-  <nav class="navbar navbar-expand-md navbar-light bg-light mb-4 border">
-    <div class="container-fluid">
-      <a class="navbar-brand" href="{% url 'learning_logs:index' %}">
-          Learning Log</a>
+<body class="hub-body">
+  <nav class="navbar navbar-expand-xxl navbar-dark hub-navbar mb-4">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'families:dashboard' %}">
+        <span class="hub-brand-mark">FH</span>
+        FamilienHub
+      </a>
 
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
         data-bs-target="#navbarCollapse" aria-controls="navbarCollapse"
-        aria-expanded="false" aria-label="Toggle navigation">
+        aria-expanded="false" aria-label="Navigation umschalten">
         <span class="navbar-toggler-icon"></span>
       </button>
 
-      <div class="collapse navbar-collapse" id="navbarCollapse">
-        <ul class="navbar-nav me-auto mb-2 mb-md-0">
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'learning_logs:topics' %}">
-              Topics</a></li>
+      {% if user.is_authenticated %}
+        <form action="{% url 'accounts:logout' %}" method="post"
+          class="hub-logout-form flex-shrink-0 ms-auto ms-xxl-2 order-xxl-3 align-self-center">
+          {% csrf_token %}
+          <button name="submit" class="btn btn-outline-light btn-sm text-nowrap">Abmelden</button>
+        </form>
+      {% endif %}
+
+      <div class="collapse navbar-collapse order-xxl-2" id="navbarCollapse">
+        <ul class="navbar-nav me-auto mb-2 mb-xxl-0">
+          {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'families:dashboard' %}">Start</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'social:feed' %}">Feed</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'chat:index' %}">Chat</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'chat:direct_index' %}">Nachrichten</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'quiz:index' %}">Spiele</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'documents:index' %}">Dateien</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'learning_logs:topics' %}">Wissen</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'planning:calendar' %}">Kalender</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'planning:tasks' %}">Aufgaben</a>
+            </li>
+          {% endif %}
         </ul> <!-- End of links on left side of navbar -->
 
         <!-- Account-related links -->
-        <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+        <ul class="navbar-nav ms-auto mb-2 mb-xxl-0 align-items-xxl-center">
 
           {% if user.is_authenticated %}
             <li class="nav-item">
-              <span class="navbar-text me-2">Hello, {{ user.username }}.
-                </span></li>
+              <span class="navbar-text me-2">Hallo, {{ user.username }}!</span>
+            </li>
           {% else %}
             <li class="nav-item">
               <a class="nav-link" href="{% url 'accounts:register' %}">
-                  Register</a></li>
+                  Registrieren</a></li>
             <li class="nav-item">
               <a class="nav-link" href="{% url 'accounts:login' %}">
-                  Log in</a></li>
+                  Anmelden</a></li>
           {% endif %}
 
         </ul> <!-- End of account-related links -->
-
-        {% if user.is_authenticated %}
-          <form action="{% url 'accounts:logout' %}" method='post'>
-            {% csrf_token %}
-            <button name='submit' class='btn btn-outline-secondary btn-sm'>
-              Log out</button>
-          </form>
-        {% endif %}
 
       </div> <!-- Closes collapsible parts of navbar -->
 
     </div> <!-- Closes navbar's container -->
   </nav> <!-- End of navbar -->
 
-  <main class="container">
-    <div class="pb-2 mb-2 border-bottom">
-      {% block page_header %}{% endblock page_header %}
-    </div>
+  <main class="container hub-main">
+    {% if messages %}
+      <div class="hub-messages">
+        {% for message in messages %}
+          <div class="alert alert-info alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Schließen"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-    <div>
+    <div class="hub-page-header">{% block page_header %}{% endblock page_header %}</div>
+
+    <div class="hub-content">
       {% block content %}{% endblock content %}
     </div>
+
+    <footer class="hub-footer">FamilienHub · Dein privater Familienraum</footer>
   </main>
 
 </body>

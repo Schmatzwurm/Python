@@ -1,16 +1,35 @@
 {% extends 'learning_logs/base.html' %}
 {% load django_bootstrap5 %}
 
-{% block page_header %}
-  <h2>Log in to your account.</h2>
-{% endblock page_header %}
+{% block page_header %}{% endblock page_header %}
 
 {% block content %}
-
-  <form action="{% url 'accounts:login' %}" method='post'>
-    {% csrf_token %}
-    {% bootstrap_form form %}
-    {% bootstrap_button button_type="submit" content="Log in" %}
-  </form>
-
+  <div class="auth-layout">
+    <section class="auth-intro">
+      <span class="landing-kicker">Schön, dass du da bist</span>
+      <h1>Willkommen zurück.</h1>
+      <p>Dein Familienraum ist bereit. Melde dich an und sieh, was seit eurem letzten Besuch passiert ist.</p>
+      <div class="auth-intro-points">
+        <div class="auth-point"><span aria-hidden="true">✓</span> Beiträge und Nachrichten</div>
+        <div class="auth-point"><span aria-hidden="true">✓</span> Termine und Aufgaben</div>
+        <div class="auth-point"><span aria-hidden="true">✓</span> Wissen, Dateien und Quiz</div>
+      </div>
+    </section>
+    <div class="auth-card card">
+      <div class="card-body">
+        <div class="auth-card-heading">
+          <span class="auth-card-icon" aria-hidden="true">FH</span>
+          <h2>Anmelden</h2>
+          <p>Gib deine Zugangsdaten ein, um weiterzumachen.</p>
+        </div>
+        <form action="{% url 'accounts:login' %}" method="post">
+          {% csrf_token %}
+          {% bootstrap_field form.username label="Benutzername" %}
+          {% bootstrap_field form.password label="Passwort" %}
+          <button type="submit" class="btn btn-primary w-100">Anmelden <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="auth-switch">Noch kein Konto? <a href="{% url 'accounts:register' %}">Familie beitreten</a></div>
+      </div>
+    </div>
+  </div>
 {% endblock content %}

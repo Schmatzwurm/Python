@@ -2,6 +2,7 @@ ll_env/
 db.sqlite3
 .env
 data/
+media/
 staticfiles/
 __pycache__/
 *.py[cod]

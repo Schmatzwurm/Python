@@ -1,0 +1,73 @@
+{% extends 'learning_logs/base.html' %}
+{% load django_bootstrap5 %}
+
+{% block page_header %}
+  <div class="hub-section-heading">
+    <div>
+      <a class="text-decoration-none hub-meta" href="{% url 'quiz:index' %}">← Alle Quiz-Duelle</a>
+      <h2>Quiz gegen {{ other_player.username }}</h2>
+    </div>
+    <span class="badge text-bg-primary">{{ match.get_status_display }}</span>
+  </div>
+{% endblock page_header %}
+
+{% block content %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="d-flex flex-wrap justify-content-center gap-4 text-center">
+        <div>
+          <div class="hub-meta">Dein Punktestand</div>
+          <strong class="fs-3">{{ user_score }}</strong>
+        </div>
+        <div>
+          <div class="hub-meta">{{ other_player.username }}</div>
+          <strong class="fs-3">{{ opponent_score }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if match.status == 'finished' %}
+    <div class="hub-empty mb-3">
+      <h3>{{ result_text }}</h3>
+      <p>Endstand: {{ user_score }} : {{ opponent_score }}</p>
+    </div>
+    <div class="hub-section">
+      <h3 class="h5">Auswertung</h3>
+      {% for item in review %}
+        <div class="card mb-2">
+          <div class="card-body">
+            <strong>Runde {{ item.position }}: {{ item.question.text }}</strong>
+            <div class="hub-meta mt-1">Richtige Antwort: {{ item.correct_text }}</div>
+            <div class="mt-2">Du: {{ item.user_answer }} · {{ other_player.username }}: {{ item.opponent_answer }}</div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% elif current_question %}
+    <div class="hub-section-heading">
+      <h3>Runde {{ current_round }} von {{ questions|length }}</h3>
+      <span class="badge text-bg-secondary">{{ current_question.question.get_category_display }} · {{ current_question.question.get_difficulty_display }}</span>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <h4>{{ current_question.question.text }}</h4>
+        {% if current_answer %}
+          <p><strong>Deine Antwort:</strong> {{ current_answer_text }}</p>
+          <p class="hub-meta mb-0">Warte auf {{ other_player.username }}. Die nächste Runde startet automatisch nach dessen Antwort.</p>
+        {% else %}
+          <form method="post" action="{% url 'quiz:answer' match.id current_question.id %}">
+            {% csrf_token %}
+            {% bootstrap_form form %}
+            {% bootstrap_button button_type='submit' content='Antwort absenden' %}
+          </form>
+        {% endif %}
+      </div>
+    </div>
+  {% else %}
+    <div class="hub-empty">
+      <h3>Duell wird ausgewertet</h3>
+      <p>Bitte lade die Seite kurz neu.</p>
+    </div>
+  {% endif %}
+{% endblock content %}
