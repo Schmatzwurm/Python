@@ -6,14 +6,32 @@
 
 {% block content %}
 
+  <!-- Only show "My topics" if the user is logged in. -->
+  {% if user.is_authenticated %}
+    <ul class="list-group border-bottom pb-2 mb-4">
+      <h5>My topics:</h5>
+      {% for topic in topics %}
+        <li class="list-group-item border-0">
+          <a href="{% url 'learning_logs:topic' topic.id %}">
+            {{ topic.text }}</a>
+          {% if topic.public %}<span class="badge text-bg-success">Public</span>{% else %}<span class="badge text-bg-secondary">Private</span>{% endif %}
+        </li>
+      {% empty %}
+        <li class="list-group-item border-0">No topics have been added yet.</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
   <ul class="list-group border-bottom pb-2 mb-4">
-    {% for topic in topics %}
+    <h5>Public topics:</h5>
+    {% for topic in public_topics %}
       <li class="list-group-item border-0">
         <a href="{% url 'learning_logs:topic' topic.id %}">
           {{ topic.text }}</a>
+        <span class="badge text-bg-success">Public</span>
       </li>
     {% empty %}
-      <li class="list-group-item border-0">No topics have been added yet.</li>
+      <li class="list-group-item border-0">No users have posted any public topics yet.</li>
     {% endfor %}
   </ul>
 

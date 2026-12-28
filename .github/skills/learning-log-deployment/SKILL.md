@@ -16,8 +16,8 @@ Diese Skill aktualisiert die Django-App **learning_log** auf dem Server **ubunti
 - Lokales Repository: `C:\Users\benja\Code\Schmatzwurm\Python`
 - Lokale App: `learning_log`
 - SSH-Ziel: `timon@ubunti`
-- Serverordner: `/home/timon/learning_log`
-- Dauerhafter Datenordner: `/home/timon/learning_log/data`
+- Serverordner: `/opt/benni-apps/learning_log`
+- Dauerhafter Datenordner: `/opt/benni-apps/learning_log/data`
 - Container: `learning_log`
 - HTTP-Port: `8000`
 - Serveradresse: `http://ubunti:8000/`
@@ -47,7 +47,7 @@ Pop-Location
 ### 2. Serverstatus lesen
 
 ```bash
-ssh -o BatchMode=yes timon@ubunti 'cd /home/timon/learning_log && docker compose ps && docker compose logs --tail=40 web'
+ssh -o BatchMode=yes timon@ubunti 'cd /opt/benni-apps/learning_log && docker compose ps && docker compose logs --tail=40 web'
 ```
 
 Prüfen, ob der Container läuft und ob bereits ein anderer Prozess Port `8000` belegt.
@@ -76,9 +76,9 @@ tar -czf $archive -C learning_log --exclude=ll_env --exclude=db.sqlite3 --exclud
 ### 5. Code auf den Server kopieren
 
 ```powershell
-ssh -o BatchMode=yes timon@ubunti 'mkdir -p /home/timon/learning_log/data'
-scp $archive timon@ubunti:/home/timon/learning_log/learning_log-deploy.tar.gz
-ssh -o BatchMode=yes timon@ubunti 'tar -xzf /home/timon/learning_log/learning_log-deploy.tar.gz -C /home/timon/learning_log && rm /home/timon/learning_log/learning_log-deploy.tar.gz'
+ssh -o BatchMode=yes timon@ubunti 'mkdir -p /opt/benni-apps/learning_log/data'
+scp $archive timon@ubunti:/opt/benni-apps/learning_log/learning_log-deploy.tar.gz
+ssh -o BatchMode=yes timon@ubunti 'tar -xzf /opt/benni-apps/learning_log/learning_log-deploy.tar.gz -C /opt/benni-apps/learning_log && rm /opt/benni-apps/learning_log/learning_log-deploy.tar.gz'
 ```
 
 Die vorhandene Datenbank in `data/` bleibt unverändert.
@@ -86,7 +86,7 @@ Die vorhandene Datenbank in `data/` bleibt unverändert.
 ### 6. Env-Datei ohne Ausgabe der Werte prüfen
 
 ```bash
-ssh -o BatchMode=yes timon@ubunti 'cd /home/timon/learning_log; wc -l .env; cut -d= -f1 .env'
+ssh -o BatchMode=yes timon@ubunti 'cd /opt/benni-apps/learning_log; wc -l .env; cut -d= -f1 .env'
 ```
 
 Erwartet werden zwei Zeilen mit den Namen `DJANGO_ALLOWED_HOSTS` und `DJANGO_SECRET_KEY`. Den Inhalt nicht mit `cat` anzeigen.
@@ -94,7 +94,7 @@ Erwartet werden zwei Zeilen mit den Namen `DJANGO_ALLOWED_HOSTS` und `DJANGO_SEC
 ### 7. Image neu bauen und Container starten
 
 ```bash
-ssh -o BatchMode=yes timon@ubunti 'cd /home/timon/learning_log && docker compose build && docker compose up -d'
+ssh -o BatchMode=yes timon@ubunti 'cd /opt/benni-apps/learning_log && docker compose build && docker compose up -d'
 ```
 
 Das Startskript führt Django-Checks, Migrationen und `collectstatic` aus und startet dann Gunicorn.
@@ -102,7 +102,7 @@ Das Startskript führt Django-Checks, Migrationen und `collectstatic` aus und st
 ### 8. Container und HTTP prüfen
 
 ```bash
-ssh -o BatchMode=yes timon@ubunti 'cd /home/timon/learning_log; sleep 5; docker compose ps; docker compose logs --tail=60 web'
+ssh -o BatchMode=yes timon@ubunti 'cd /opt/benni-apps/learning_log; sleep 5; docker compose ps; docker compose logs --tail=60 web'
 ssh -o BatchMode=yes timon@ubunti 'curl -sS -I http://127.0.0.1:8000/; curl -sS -I http://127.0.0.1:8000/static/admin/css/base.css; curl -sS -I http://127.0.0.1:8000/accounts/register/; curl -sS -I http://127.0.0.1:8000/accounts/login/'
 curl.exe -sS -I --max-time 15 http://ubunti:8000/
 ```

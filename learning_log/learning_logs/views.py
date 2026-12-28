@@ -5,27 +5,53 @@ from django.http import Http404
 from .models import Topic, Entry
 from .forms import TopicForm, EntryForm
 
-# Create your views here.
+
 def index(request):
     """The home page for Learning Log."""
     return render(request, 'learning_logs/index.html')
 
-@login_required
 def topics(request):
-    """Show all topics."""
-    topics = Topic.objects.filter(owner=request.user).order_by('date_added')
-    context = {'topics': topics}
+    """Show all of the current user's topics, and public topics that belong
+    to other users.
+    """
+    # Get all appropriate topics.
+    # If a user is logged in, we get all of their topics, and all public topics
+    #   from other users.
+    # If a user is not logged in, we get all public topics.
+    if request.user.is_authenticated:
+        topics = Topic.objects.filter(owner=request.user).order_by('date_added')
+        # Get all public topics not owned by the current user.
+        # Note: Wrapping the query in parentheses lets you break the long query
+        #   up across multiple lines.
+        public_topics = (Topic.objects
+            .filter(public=True)
+            .exclude(owner=request.user)
+            .order_by('date_added'))
+    else:
+        # User is not authenticated; return all public topics.
+        topics = None
+        public_topics = Topic.objects.filter(public=True).order_by('date_added')
+
+    context = {'topics': topics, 'public_topics': public_topics}
     return render(request, 'learning_logs/topics.html', context)
 
-@login_required
 def topic(request, topic_id):
     """Show a single topic and all its entries."""
     topic = Topic.objects.get(id=topic_id)
-    # Make sure the topic belongs to the current user.
-    if topic.owner != request.user:
+
+    # We only want to show topic and entry management links if the current
+    #   user owns this topic.
+    is_owner = False
+    if request.user == topic.owner:
+        is_owner = True
+
+    # If the topic belongs to someone else, and it is not public,
+    #   show an error page.
+    if (topic.owner != request.user) and (not topic.public):
         raise Http404
+
     entries = topic.entry_set.order_by('-date_added')
-    context = {'topic': topic, 'entries': entries}
+    context = {'topic': topic, 'entries': entries, 'is_owner': is_owner}
     return render(request, 'learning_logs/topic.html', context)
 
 @login_required
@@ -48,9 +74,30 @@ def new_topic(request):
     return render(request, 'learning_logs/new_topic.html', context)
 
 @login_required
-def new_entry(request, topic_id):
-    """Add a new entry for a specific topic."""
+def edit_topic(request, topic_id):
+    """Edit a topic's text or visibility."""
     topic = Topic.objects.get(id=topic_id)
+    if topic.owner != request.user:
+        raise Http404
+
+    if request.method != 'POST':
+        form = TopicForm(instance=topic)
+    else:
+        form = TopicForm(instance=topic, data=request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('learning_logs:topic', topic_id=topic.id)
+
+    context = {'topic': topic, 'form': form}
+    return render(request, 'learning_logs/edit_topic.html', context)
+
+
+@login_required
+def new_entry(request, topic_id):
+    """Add a new entry for a particular topic."""
+    topic = Topic.objects.get(id=topic_id)
+    if topic.owner != request.user:
+        raise Http404
 
     if request.method != 'POST':
         # No data submitted; create a blank form.
@@ -62,7 +109,7 @@ def new_entry(request, topic_id):
             new_entry = form.save(commit=False)
             new_entry.topic = topic
             new_entry.save()
-            return redirect('learning_logs:topic', topic_id=topic.id)
+            return redirect('learning_logs:topic', topic_id=topic_id)
 
     # Display a blank or invalid form.
     context = {'topic': topic, 'form': form}

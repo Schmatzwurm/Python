@@ -8,6 +8,11 @@
   {% load django_bootstrap5 %}
   {% bootstrap_css %}
   {% bootstrap_javascript %}
+  <style>
+    .visibility-public { display: none; }
+    #id_public:checked + .visibility-toggle .visibility-private { display: none; }
+    #id_public:checked + .visibility-toggle .visibility-public { display: inline; }
+  </style>
 
 </head>
 <body>

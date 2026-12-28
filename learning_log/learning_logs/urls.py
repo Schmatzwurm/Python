@@ -14,6 +14,8 @@ urlpatterns = [
     path('topics/<int:topic_id>/', views.topic, name='topic'),
     # Page for adding a new topic.
     path('new_topic/', views.new_topic, name='new_topic'),
+    # Page for editing a topic and its visibility.
+    path('edit_topic/<int:topic_id>/', views.edit_topic, name='edit_topic'),
     # Page for adding a new entry.
     path('new_entry/<int:topic_id>/', views.new_entry, name='new_entry'),
     # Page for editing an entry.

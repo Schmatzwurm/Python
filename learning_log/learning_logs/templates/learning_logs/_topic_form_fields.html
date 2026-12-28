@@ -1,0 +1,15 @@
+{% load django_bootstrap5 %}
+
+{% bootstrap_field form.text %}
+<div class="mb-3">
+  <span class="form-label d-block">Visibility:</span>
+  <input type="checkbox" class="btn-check" name="public" id="id_public"
+    {% if form.public.value %}checked{% endif %}
+    aria-label="Toggle between private and public">
+  <label class="btn btn-outline-secondary visibility-toggle" for="id_public">
+    <span class="visibility-private">Private</span>
+    <span class="visibility-public">Public</span>
+  </label>
+  <div class="form-text">Public topics can be viewed by anyone.</div>
+  {{ form.public.errors }}
+</div>

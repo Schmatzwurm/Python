@@ -7,7 +7,11 @@
 {% block content %}
 
   <p>
-    <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
+    {% if topic.public %}<span class="badge text-bg-success">Public</span>{% else %}<span class="badge text-bg-secondary">Private</span>{% endif %}
+    {% if is_owner %}
+      <a href="{% url 'learning_logs:edit_topic' topic.id %}">Edit topic</a>
+      <a href="{% url 'learning_logs:new_entry' topic.id %}">Add new entry</a>
+    {% endif %}
   </p>
 
   {% for entry in entries %}
@@ -15,8 +19,10 @@
       <!-- Card header with timestamp and edit link -->
       <h4 class="card-header">
         {{ entry.date_added|date:'M d, Y H:i' }}
-        <small><a href="{% url 'learning_logs:edit_entry' entry.id %}">
-          edit entry</a></small>
+        {% if is_owner %}
+          <small><a href="{% url 'learning_logs:edit_entry' entry.id %}">
+            edit entry</a></small>
+        {% endif %}
       </h4>
       <!-- Card body with entry text -->
       <div class="card-body">{{ entry.text|linebreaks }}</div>
