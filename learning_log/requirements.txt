@@ -1,0 +1,4 @@
+Django==6.1.4
+django-bootstrap5==26.4
+gunicorn==23.0.0
+whitenoise==6.9.0

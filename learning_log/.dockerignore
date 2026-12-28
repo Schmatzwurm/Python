@@ -1,0 +1,8 @@
+ll_env/
+data/
+staticfiles/
+db.sqlite3
+.env
+.git/
+__pycache__/
+*.pyc
